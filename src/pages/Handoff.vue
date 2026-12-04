@@ -5,6 +5,7 @@ import { meta, rowTime } from '../core/workspace'
 import { useWorkspace, workspace } from '../store'
 import ResultPanel from '../components/ResultPanel.vue'
 import SectionHead from '../components/SectionHead.vue'
+import PressBoard from '../components/press/PressBoard.vue'
 
 const app = useWorkspace()
 const selected = ref('')
@@ -21,7 +22,14 @@ function choose(id: string) {
 
 <template>
   <main>
-    <SectionHead :title="meta.modules[3]" hint="检查输入快照和演算结论，签发并导出交接凭证。" />
+    <SectionHead :title="meta.modules[3]" hint="锁版工位：先在下方完成两班正反面印次登记与成品裁决；演算配宽复核通过后，可在此签发锁版凭证并导出。" />
+    <PressBoard />
+
+    <div class="press-legacy-divider">
+      <h2>演算配宽锁版凭证签发</h2>
+      <p>对铅字排台与空铅配宽的演算结果进行人工复核，签发后即成为上方批次可选用的「已签发锁版单」。</p>
+    </div>
+
     <div v-if="run" class="work-grid">
       <div class="result-stack">
         <section class="panel"><h2>演算历史</h2><div class="run-list">
@@ -43,6 +51,6 @@ function choose(id: string) {
       </div>
       <ResultPanel :result="run.result" />
     </div>
-    <section v-else class="empty">暂无结果。<RouterLink class="app-link" to="/workbench">前往{{ meta.modules[2] }}</RouterLink></section>
+    <section v-else class="empty">暂无演算结果。<RouterLink class="app-link" to="/workbench">前往{{ meta.modules[2] }}</RouterLink>，运行配宽后由复核员签发锁版单。</section>
   </main>
 </template>
